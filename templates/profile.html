@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head><title>Profile</title></head>
+<body>
+  <h2>User Profile</h2>
+
+  <p><b>Username:</b> {{ user["username"] }}</p>
+  <p><b>First Name:</b> {{ user["firstname"] }}</p>
+  <p><b>Last Name:</b> {{ user["lastname"] }}</p>
+  <p><b>Email:</b> {{ user["email"] }}</p>
+  <p><b>Address:</b> {{ user["address"] }}</p>
+
+  <hr>
+
+  <h3>Upload Limerick.txt</h3>
+  <form method="POST" action="/upload/{{ user['username'] }}" enctype="multipart/form-data">
+    <input type="file" name="file" accept=".txt" required>
+    <button type="submit">Upload</button>
+  </form>
+
+  {% if user["wordcount"] %}
+    <p><b>Uploaded File:</b> {{ user["filename"] }}</p>
+    <p><b>Word Count:</b> {{ user["wordcount"] }}</p>
+    <a href="/download/{{ user['username'] }}"><button>Download File</button></a>
+  {% else %}
+    <p>No file uploaded yet.</p>
+  {% endif %}
+
+  <hr>
+  <p><a href="/login">Re-Login</a> | <a href="/">Register another user</a></p>
+</body>
+</html>
